@@ -1,0 +1,12 @@
+{% for todo in todos %}
+    <tr>
+        <td>{{ todo.title }}</td>
+        <td>{{ todo.description }}</td>
+        <td>
+            <button class="btn btn-primary edit-btn" data-id="{{ todo.id }}" data-title="{{ todo.title }}" data-description="{{ todo.description }}">Edit</button>
+        </td>
+        <td>
+            <button  class="btn btn-danger delete-btn" data-id="{{ todo.id }}">Delete</button>
+        </td>  
+    </tr>
+{% endfor %}

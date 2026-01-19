@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body %}
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label for="todo_title" class="form-label">Title</label>
+        <input type="hidden" id="todo_id" name="todo_id">
+        <input type="text" class="form-control" id="todo_title" name="todo_title">
+    </div>
+    <div class="mb-3">
+        <label for="todo_description" class="form-label">description</label>
+        <input type="text" class="form-control" id="todo_description" name="todo_description">
+    </div>
+    <button type="submit" class="btn btn-primary" id="btnRegister">Submit</button>
+</form>
+<hr>
+<div class="container text-center"  id="acknowledge"></div>
+<hr>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">Title</th>
+      <th scope="col">Description</th>
+      <th scope="col">Edit</th>
+      <th scope="col">Delete</th>
+       <th scope="col">status</th>
+    </tr>
+  </thead>
+  <tbody id="todo_list">
+    {% include 'partial/todo_rows.html' %}
+  </tbody>
+</table>
+{% endblock %}
