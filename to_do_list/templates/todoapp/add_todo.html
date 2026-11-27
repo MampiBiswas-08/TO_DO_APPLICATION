@@ -2,34 +2,43 @@
 {% load static %}
 
 {% block body %}
-<form method="post">
-    {% csrf_token %}
-    <div class="mb-3">
-        <label for="todo_title" class="form-label">Title</label>
+<section class="tasks-page">
+  <div class="tasks-heading">
+    <div>
+      <p class="eyebrow">Workspace</p>
+      <h1>My tasks</h1>
+    </div>
+    <div class="task-count">{{ todos|length }} <span>total</span></div>
+  </div>
+
+  <div class="tasks-layout">
+    <aside class="task-composer">
+      <p class="eyebrow">Quick add</p>
+      <h2 id="form-heading">Create a task</h2>
+      <form id="todo-form" method="post" action="{% url 'add_todo' %}">
+        {% csrf_token %}
         <input type="hidden" id="todo_id" name="todo_id">
-        <input type="text" class="form-control" id="todo_title" name="todo_title">
-    </div>
-    <div class="mb-3">
-        <label for="todo_description" class="form-label">description</label>
-        <input type="text" class="form-control" id="todo_description" name="todo_description">
-    </div>
-    <button type="submit" class="btn btn-primary" id="btnRegister">Submit</button>
-</form>
-<hr>
-<div class="container text-center"  id="acknowledge"></div>
-<hr>
-<table class="table table-striped">
-  <thead>
-    <tr>
-      <th scope="col">Title</th>
-      <th scope="col">Description</th>
-      <th scope="col">Edit</th>
-      <th scope="col">Delete</th>
-       <th scope="col">status</th>
-    </tr>
-  </thead>
-  <tbody id="todo_list">
-    {% include 'partial/todo_rows.html' %}
-  </tbody>
-</table>
+        <label for="todo_title">Task name</label>
+        <input type="text" id="todo_title" name="todo_title" placeholder="What needs doing?" autocomplete="off" maxlength="100">
+        <label for="todo_description">Details <span>optional</span></label>
+        <textarea id="todo_description" name="todo_description" rows="5" placeholder="Add a short note"></textarea>
+        <button type="submit" id="btnRegister">
+          <span id="submit-label">Add task</span>
+          <b aria-hidden="true">+</b>
+        </button>
+      </form>
+      <div id="acknowledge" role="status" aria-live="polite"></div>
+    </aside>
+
+    <section class="task-list-panel">
+      <div class="task-list-header">
+        <span>Task</span>
+        <span>Actions</span>
+      </div>
+      <div id="todo_list" class="task-list">
+        {% include 'partial/todo_rows.html' %}
+      </div>
+    </section>
+  </div>
+</section>
 {% endblock %}

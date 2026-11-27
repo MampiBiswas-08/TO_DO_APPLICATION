@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block body %}
+<section class="home-page">
+  <div class="home-orbit orbit-one"></div>
+  <div class="home-orbit orbit-two"></div>
+  <div class="grain"></div>
+  <div class="floating-label label-one">FOCUS</div>
+  <div class="floating-label label-two">PROGRESS</div>
+
+  <div class="hero-copy">
+    <p class="eyebrow"><span></span> Your personal workspace</p>
+    <h1>Make room for<br><em>what matters.</em></h1>
+    <p class="hero-description">A calm place to capture tasks, organize your day, and keep moving forward.</p>
+    <div class="hero-actions">
+      <a class="primary-action" href="{% url 'todo_list' %}">
+        Open my tasks
+        <span aria-hidden="true">→</span>
+      </a>
+      <div class="micro-stat">
+        <strong>{{ todo_count }}</strong>
+        <small>tasks<br>captured</small>
+      </div>
+    </div>
+  </div>
+
+  <aside class="preview-card">
+    <div class="card-glow"></div>
+    <div class="preview-top">
+      <div>
+        <p>Today</p>
+        <h2>My focus</h2>
+      </div>
+      <span class="preview-count">{{ todo_count }}</span>
+    </div>
+    <div class="preview-list">
+      {% for todo in todos|slice:":4" %}
+      <div class="preview-task">
+        <span class="task-dot"></span>
+        <div>
+          <h3>{{ todo.title }}</h3>
+          {% if todo.description %}<p>{{ todo.description|truncatechars:42 }}</p>{% endif %}
+        </div>
+      </div>
+      {% empty %}
+      <div class="preview-empty">
+        <p>Nothing pending.</p>
+        <span>Your next step starts here.</span>
+      </div>
+      {% endfor %}
+    </div>
+    <a class="preview-link" href="{% url 'todo_list' %}">View all tasks <span>→</span></a>
+  </aside>
+</section>
+{% endblock %}
